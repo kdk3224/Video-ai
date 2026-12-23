@@ -1,1 +1,166 @@
 
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIDEO AI - Generador de vídeos</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080b12;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ padding:22px;
+ border-bottom:1px solid #252b3a;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#8b7cff}
+main{max-width:850px;margin:35px auto;padding:20px}
+h1{font-size:34px;margin-bottom:8px}
+.sub{color:#929bad;line-height:1.5}
+.panel{
+ background:#111725;
+ border:1px solid #293247;
+ border-radius:17px;
+ padding:22px;
+ margin-top:25px;
+}
+label{display:block;margin:20px 0 9px;font-weight:bold}
+textarea,select{
+ width:100%;
+ padding:15px;
+ background:#080d18;
+ border:1px solid #354057;
+ border-radius:10px;
+ color:white;
+ font-size:15px;
+}
+textarea{height:125px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+button{
+ background:linear-gradient(100deg,#7458ed,#a34edb);
+ border:0;
+ color:white;
+ border-radius:11px;
+ padding:16px;
+ font-size:16px;
+ font-weight:bold;
+ width:100%;
+ margin-top:22px;
+ cursor:pointer;
+}
+button:active{opacity:.8}
+.preview{
+ margin-top:20px;
+ min-height:190px;
+ background:#080d18;
+ border:1px dashed #45506a;
+ border-radius:12px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:20px;
+ color:#929bad;
+}
+.status{color:#b9a8ff;font-size:13px;margin-top:15px}
+footer{text-align:center;color:#69758b;padding:30px;font-size:12px}
+@media(max-width:550px){
+ main{margin:15px auto;padding:15px}
+ h1{font-size:28px}
+ .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">✦ VIDEO <span>AI</span></div>
+ <div>v1.0</div>
+</header>
+
+<main>
+ <h1>Crea vídeos con IA</h1>
+ <p class="sub">
+ Describe lo que imaginas y prepara tu próximo vídeo.
+ </p>
+
+ <section class="panel">
+  <label for="prompt">Describe tu vídeo</label>
+  <textarea id="prompt" placeholder="Ejemplo: Un ciervo realista caminando por un bosque español al amanecer, niebla entre los árboles, cámara cinematográfica..."></textarea>
+
+  <div class="grid">
+   <div>
+    <label for="format">Formato</label>
+    <select id="format">
+     <option value="9:16">Vertical 9:16 - TikTok</option>
+     <option value="16:9">Horizontal 16:9 - YouTube</option>
+     <option value="1:1">Cuadrado 1:1</option>
+    </select>
+   </div>
+   <div>
+    <label for="duration">Duración</label>
+    <select id="duration">
+     <option value="5">5 segundos</option>
+     <option value="10">10 segundos</option>
+     <option value="15">15 segundos</option>
+    </select>
+   </div>
+  </div>
+
+  <label for="style">Estilo visual</label>
+  <select id="style">
+   <option>Realismo cinematográfico</option>
+   <option>Documental de naturaleza</option>
+   <option>Vídeo profesional</option>
+   <option>Estilo película</option>
+  </select>
+
+  <button onclick="generate()">✦ Preparar generación</button>
+
+  <div class="preview" id="preview">
+   <div>
+    <div style="font-size:35px">🎬</div>
+    Tu próximo vídeo aparecerá aquí
+   </div>
+  </div>
+  <div class="status" id="status">
+   Motor de generación pendiente de conexión.
+  </div>
+ </section>
+</main>
+
+<footer>
+ VIDEO AI · Tu creatividad, sin límites.
+</footer>
+
+<script>
+function generate(){
+ const prompt=document.getElementById("prompt").value.trim();
+ const status=document.getElementById("status");
+ const preview=document.getElementById("preview");
+
+ if(!prompt){
+  status.textContent="Escribe primero una descripción.";
+  return;
+ }
+
+ status.textContent=
+ "Solicitud preparada. Estamos pendientes de conectar el motor de generación de vídeo.";
+
+ preview.innerHTML=
+ "<div><div style='font-size:35px'>✨</div>"+
+ "<strong>Tu proyecto está preparado</strong>"+
+ "<p>El siguiente paso será conectar la inteligencia artificial para generar el vídeo real.</p></div>";
+}
+</script>
+</body>
+</html>
