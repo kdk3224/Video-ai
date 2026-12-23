@@ -143,24 +143,97 @@ footer{text-align:center;color:#69758b;padding:30px;font-size:12px}
 </footer>
 
 <script>
-function generate(){
- const prompt=document.getElementById("prompt").value.trim();
- const status=document.getElementById("status");
- const preview=document.getElementById("preview");
 
- if(!prompt){
-  status.textContent="Escribe primero una descripción.";
-  return;
- }
+async function generate(){
+  const prompt = document.getElementById("prompt").value.trim();
+  const status = document.getElementById("status");
+  const preview = document.getElementById("preview");
 
- status.textContent=
- "Solicitud preparada. Estamos pendientes de conectar el motor de generación de vídeo.";
+  if(!prompt){
+    status.textContent = "Escribe primero una descripción.";
+    return;
+  }
 
- preview.innerHTML=
- "<div><div style='font-size:35px'>✨</div>"+
- "<strong>Tu proyecto está preparado</strong>"+
- "<p>El siguiente paso será conectar la inteligencia artificial para generar el vídeo real.</p></div>";
+  status.textContent = "Conectando con Wan 2.2...";
+
+  try {
+    const { Client } = await import(
+      "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js"
+    );
+
+    status.textContent = "Conectando con el motor de vídeo...";
+
+    const client = await Client.connect(
+      "Upsampler/wan-2-2-5b-video"
+    );
+
+    const format = document.getElementById("format").value;
+    const duration = Math.min(
+      8,
+      Number(document.getElementById("duration").value)
+    );
+    const style = document.getElementById("style").value;
+
+    const dimensions = {
+      "9:16": { height: 896, width: 512 },
+      "16:9": { height: 512, width: 896 },
+      "1:1": { height: 896, width: 896 }
+    };
+
+    const result = await client.predict("/generate_video", {
+      input_image: null,
+      prompt: `${prompt}. ${style}, photorealistic, realistic natural movement, cinematic lighting.`,
+      height: dimensions[format].height,
+      width: dimensions[format].width,
+      negative_prompt: "blurry, distorted anatomy, extra limbs, unrealistic movement, low quality",
+      duration_seconds: duration,
+      guidance_scale: 0,
+      steps: 4,
+      seed: 42,
+      randomize_seed: true
+    });
+
+    console.log(result.data);
+
+    const output = result.data.find(
+      x => x && typeof x === "object" &&
+      (x.url || x.video?.url)
+    ) || result.data[0];
+
+    const videoUrl = typeof output === "string"
+      ? output
+      : output?.url || output?.video?.url;
+
+    if(!videoUrl){
+      throw new Error("No se encontró el vídeo generado.");
+    }
+
+    preview.innerHTML = "";
+
+    const video = document.createElement("video");
+    video.src = videoUrl;
+    video.controls = true;
+    video.playsInline = true;
+    video.style.width = "100%";
+
+    const download = document.createElement("a");
+    download.href = videoUrl;
+    download.download = "VIDEO-AI.mp4";
+    download.textContent = "⬇ Descargar vídeo";
+    download.style.color = "white";
+    download.style.display = "block";
+    download.style.marginTop = "15px";
+
+    preview.append(video, download);
+    status.textContent = "¡Vídeo generado correctamente!";
+
+  } catch(error) {
+    console.error(error);
+    status.textContent =
+      "Error al generar: " + error.message;
+  }
 }
+
 </script>
 </body>
 </html>
